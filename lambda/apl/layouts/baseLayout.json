@@ -1,0 +1,233 @@
+{
+  "type": "APL",
+  "version": "1.6",
+  "layouts": {
+    "PCIBaseLayout": {
+      "description": "Layout base para todas las pantallas de PCI Tecnología",
+      "parameters": [
+        {
+          "name": "headerTitle",
+          "type": "string",
+          "default": "PCI Tecnología"
+        },
+        {
+          "name": "headerSubtitle", 
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "showBackButton",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "showHomeButton",
+          "type": "boolean", 
+          "default": true
+        },
+        {
+          "name": "content",
+          "type": "any"
+        }
+      ],
+      "item": {
+        "type": "Container",
+        "width": "100vw",
+        "height": "100vh",
+        "direction": "column",
+        "items": [
+          {
+            "type": "Frame",
+            "width": "100%",
+            "height": "100%",
+            "backgroundColor": "#1e3a5f",
+            "backgroundImageSource": "https://res.cloudinary.com/dbkqz95se/image/upload/v1752098876/phyjrepsiivir4bc2gii.jpg",
+            "backgroundScale": "cover",
+            "backgroundAlign": "center",
+            "item": {
+              "type": "Container",
+              "width": "100%",
+              "height": "100%",
+              "direction": "column",
+              "items": [
+                {
+                  "when": "${showBackButton || showHomeButton}",
+                  "type": "Container",
+                  "width": "100%",
+                  "direction": "row",
+                  "alignItems": "center",
+                  "justifyContent": "space-between",
+                  "paddingLeft": "40dp",
+                  "paddingRight": "40dp",
+                  "paddingTop": "20dp",
+                  "paddingBottom": "20dp",
+                  "items": [
+                    {
+                      "when": "${showBackButton}",
+                      "type": "TouchWrapper",
+                      "onPress": {
+                        "type": "SendEvent",
+                        "arguments": ["goBack"]
+                      },
+                      "item": {
+                        "type": "Container",
+                        "backgroundColor": "#0057D9",
+                        "borderRadius": "25dp",
+                        "paddingLeft": "20dp",
+                        "paddingRight": "20dp",
+                        "paddingTop": "10dp",
+                        "paddingBottom": "10dp",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "items": [
+                          {
+                            "type": "Text",
+                            "text": "← Atrás",
+                            "fontFamily": "Amazon Ember",
+                            "fontWeight": "500",
+                            "fontSize": "20dp",
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "when": "${!showBackButton}",
+                      "type": "Container",
+                      "width": "80dp"
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "column",
+                      "alignItems": "center",
+                      "items": [
+                        {
+                          "type": "Text",
+                          "text": "${headerTitle}",
+                          "fontFamily": "Amazon Ember",
+                          "fontWeight": "500",
+                          "fontSize": "27dp",
+                          "color": "#FFFFFF",
+                          "textAlign": "center"
+                        },
+                        {
+                          "when": "${headerSubtitle != ''}",
+                          "type": "Text",
+                          "text": "${headerSubtitle}",
+                          "fontFamily": "Amazon Ember",
+                          "fontWeight": "300",
+                          "fontSize": "20dp",
+                          "color": "#4a90e2",
+                          "textAlign": "center",
+                          "paddingTop": "6dp"
+                        }
+                      ]
+                    },
+                    {
+                      "when": "${showHomeButton}",
+                      "type": "TouchWrapper",
+                      "onPress": {
+                        "type": "SendEvent",
+                        "arguments": ["goHome"]
+                      },
+                      "item": {
+                        "type": "Container",
+                        "backgroundColor": "#0057D9",
+                        "borderRadius": "25dp",
+                        "paddingLeft": "20dp",
+                        "paddingRight": "20dp",
+                        "paddingTop": "10dp",
+                        "paddingBottom": "10dp",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "items": [
+                          {
+                            "type": "Text",
+                            "text": "🏠 Inicio",
+                            "fontFamily": "Amazon Ember",
+                            "fontWeight": "500",
+                            "fontSize": "20dp",
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "when": "${!showHomeButton}",
+                      "type": "Container",
+                      "width": "80dp"
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "0",
+                  "grow": 1,
+                  "item": "${content}"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resources": [
+    {
+      "description": "PCI Tecnología color palette - Global",
+      "colors": {
+        "colorTextPrimary": "#FFFFFF",
+        "colorBackground": "#1e3a5f",
+        "colorCardBackground": "#2c4a6b",
+        "colorAccent": "#0057D9",
+        "colorSecondary": "#4a90e2"
+      }
+    },
+    {
+      "description": "Standard font sizes - Global",
+      "dimensions": {
+        "textSizeBody": 48,
+        "textSizePrimary": 27,
+        "textSizeSecondary": 23,
+        "textSizeDetails": 20,
+        "textSizeSecondaryHint": 25
+      }
+    },
+    {
+      "description": "Common spacing values - Global",
+      "dimensions": {
+        "spacingThin": 6,
+        "spacingSmall": 12,
+        "spacingMedium": 24,
+        "spacingLarge": 48,
+        "spacingExtraLarge": 72
+      }
+    }
+  ],
+  "styles": {
+    "textStyleBase": {
+      "description": "Base font description; set color and core font family",
+      "values": [
+        {
+          "color": "@colorTextPrimary",
+          "fontFamily": "Amazon Ember"
+        }
+      ]
+    },
+    "textStyleBase1": {
+      "description": "Light version of basic font",
+      "extend": "textStyleBase",
+      "values": {
+        "fontWeight": "300"
+      }
+    },
+    "textStyleBase2": {
+      "description": "Regular version of basic font",
+      "extend": "textStyleBase",
+      "values": {
+        "fontWeight": "500"
+      }
+    }
+  }
+}

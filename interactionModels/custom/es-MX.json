@@ -1,0 +1,146 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "slots": [],
+          "name": "HelloWorldIntent",
+          "samples": [
+            "hola",
+            "como estás",
+            "di hola mundo",
+            "di hola",
+            "hola mundo"
+          ]
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "slots": [
+            {
+              "name": "order_id",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "name": "CheckOrderStatusIntent",
+          "samples": [
+            "Rastrea mi pedido número {order_id}",
+            "Dime el estado del pedido {order_id}",
+            "Quiero saber el estado del pedido con número {order_id}",
+            "Dime mis pedidos",
+            "Rastrea todos mis pedidos",
+            "Quiero ver mis pedidos recientes"
+          ]
+        },
+        {
+          "slots": [
+            {
+              "name": "product_type",
+              "type": "PRODUCT_TYPE"
+            }
+          ],
+          "name": "SearchProductIntent",
+          "samples": [
+            "Muestrame {product_type}",
+            "Estoy buscando {product_type}",
+            "Quiero ver {product_type}",
+            "Buscar productos tipo {product_type}"
+          ]
+        },
+        {
+          "slots": [],
+          "name": "NotificationIntent",
+          "samples": [
+            "Dime mis alertas",
+            "Revisa mis notificaciones"
+          ]
+        },
+        {
+          "slots": [],
+          "name": "StoreLocatorIntent",
+          "samples": [
+            "Muestrame las tiendas cercanas",
+            "Encuentra una tienda",
+            "Ubicación de la tienda"
+          ]
+        },
+        {
+          "slots": [],
+          "name": "FavoritesIntent",
+          "samples": [
+            "Muestrame mis favoritos",
+            "Ver mis productos favoritos",
+            "Quiero ver mis artículos guardados"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "values": [
+            {
+              "name": {
+                "value": "laptops"
+              }
+            },
+            {
+              "name": {
+                "value": "celulares"
+              }
+            },
+            {
+              "name": {
+                "value": "monitores"
+              }
+            },
+            {
+              "name": {
+                "value": "teclados"
+              }
+            },
+            {
+              "name": {
+                "value": "audífonos"
+              }
+            },
+            {
+              "name": {
+                "value": "tabletas"
+              }
+            },
+            {
+              "name": {
+                "value": "pantallas"
+              }
+            },
+            {
+              "name": {
+                "value": "mouse"
+              }
+            },
+            {
+              "name": {
+                "value": "impresoras"
+              }
+            }
+          ],
+          "name": "PRODUCT_TYPE"
+        }
+      ],
+      "invocationName": "pci inicio"
+    }
+  }
+}

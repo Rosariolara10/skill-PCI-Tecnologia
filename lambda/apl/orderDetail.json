@@ -1,0 +1,552 @@
+{
+  "document": {
+    "type": "APL",
+    "version": "1.6",
+    "settings": {},
+    "import": [
+      {
+        "name": "alexa-layouts",
+        "version": "1.3.0"
+      }
+    ],
+    "resources": [
+      {
+        "description": "PCI Tecnología color palette",
+        "colors": {
+          "colorTextPrimary": "#1a1a1a",
+          "colorBackground": "#1e3a5f",
+          "colorCardBackground": "rgba(255, 255, 255, 0.9)",
+          "colorAccent": "#0057D9",
+          "colorSecondary": "#2c5282"
+        }
+      },
+      {
+        "description": "Standard font sizes",
+        "dimensions": {
+          "textSizeBody": 48,
+          "textSizePrimary": 27,
+          "textSizeSecondary": 23,
+          "textSizeDetails": 20,
+          "textSizeSecondaryHint": 25
+        }
+      },
+      {
+        "description": "Common spacing values",
+        "dimensions": {
+          "spacingThin": 6,
+          "spacingSmall": 12,
+          "spacingMedium": 24,
+          "spacingLarge": 48,
+          "spacingExtraLarge": 72
+        }
+      }
+    ],
+    "styles": {
+      "textStyleBase": {
+        "description": "Base font description; set color and core font family",
+        "values": [
+          {
+            "color": "@colorTextPrimary",
+            "fontFamily": "Amazon Ember"
+          }
+        ]
+      },
+      "textStyleBase1": {
+        "description": "Light version of basic font",
+        "extend": "textStyleBase",
+        "values": {
+          "fontWeight": "300"
+        }
+      },
+      "textStyleBase2": {
+        "description": "Regular version of basic font",
+        "extend": "textStyleBase",
+        "values": {
+          "fontWeight": "500"
+        }
+      },
+      "navigationButton": {
+        "description": "Style for navigation buttons",
+        "values": [
+          {
+            "backgroundColor": "@colorAccent",
+            "borderRadius": "25dp"
+          }
+        ]
+      },
+      "statusBadge": {
+        "description": "Style for status badge",
+        "values": [
+          {
+            "borderRadius": "15dp",
+            "paddingLeft": "12dp",
+            "paddingRight": "12dp",
+            "paddingTop": "6dp",
+            "paddingBottom": "6dp"
+          }
+        ]
+      }
+    },
+    "mainTemplate": {
+      "parameters": ["payload"],
+      "items": [
+        {
+          "type": "Container",
+          "width": "100vw",
+          "height": "100vh",
+          "items": [
+            {
+              "type": "Image",
+              "source": "https://res.cloudinary.com/dbkqz95se/image/upload/v1752098876/phyjrepsiivir4bc2gii.jpg",
+              "width": "100vw",
+              "height": "100vh",
+              "scale": "fill",
+              "position": "absolute"
+            },
+            {
+              "type": "Container",
+              "width": "100vw",
+              "height": "100vh",
+              "direction": "column",
+              "items": [
+                {
+                  "type": "Container",
+                  "width": "100%",
+                  "direction": "row",
+                  "alignItems": "center",
+                  "justifyContent": "space-between",
+                  "paddingLeft": "40dp",
+                  "paddingRight": "40dp",
+                  "paddingTop": "20dp",
+                  "paddingBottom": "20dp",
+                  "items": [
+                    {
+                      "type": "TouchWrapper",
+                      "onPress": {
+                        "type": "SendEvent",
+                        "arguments": ["showOrders"]
+                      },
+                      "item": {
+                        "type": "Container",
+                        "style": "navigationButton",
+                        "paddingLeft": "20dp",
+                        "paddingRight": "20dp",
+                        "paddingTop": "10dp",
+                        "paddingBottom": "10dp",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "items": [
+                          {
+                            "type": "Text",
+                            "text": "← Pedidos",
+                            "style": "textStyleBase2",
+                            "fontSize": "@textSizeDetails",
+                            "color": "black"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "Container",
+                      "direction": "column",
+                      "alignItems": "center",
+                      "items": [
+                        {
+                          "type": "Image",
+                          "source": "https://res.cloudinary.com/dbkqz95se/image/upload/v1731293628/uvtkwjxyehwfm9oy1t4g.png",
+                          "width": "80dp",
+                          "height": "32dp",
+                          "scale": "fit",
+                          "align": "center"
+                        },
+                        {
+                          "type": "Text",
+                          "text": "Pedido #${payload.orderDetail.orderId}",
+                          "style": "textStyleBase2",
+                          "fontSize": "@textSizeSecondary",
+                          "color": "@colorTextPrimary",
+                          "paddingTop": "@spacingThin"
+                        },
+                        {
+                          "type": "Text",
+                          "text": "Detalles completos",
+                          "style": "textStyleBase1",
+                          "fontSize": "16dp",
+                          "color": "@colorSecondary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "TouchWrapper",
+                      "onPress": {
+                        "type": "SendEvent",
+                        "arguments": ["goHome"]
+                      },
+                      "item": {
+                        "type": "Container",
+                        "style": "navigationButton",
+                        "paddingLeft": "20dp",
+                        "paddingRight": "20dp",
+                        "paddingTop": "10dp",
+                        "paddingBottom": "10dp",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "items": [
+                          {
+                            "type": "Text",
+                            "text": "🏠 Inicio",
+                            "style": "textStyleBase2",
+                            "fontSize": "@textSizeDetails",
+                            "color": "black"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ScrollView",
+                  "width": "100%",
+                  "height": "0",
+                  "grow": 1,
+                  "item": {
+                    "type": "Container",
+                    "direction": "column",
+                    "paddingLeft": "60dp",
+                    "paddingRight": "60dp",
+                    "paddingTop": "40dp",
+                    "items": [
+                      {
+                        "type": "Container",
+                        "backgroundColor": "@colorCardBackground",
+                        "borderRadius": "12dp",
+                        "padding": "@spacingMedium",
+                        "marginBottom": "@spacingMedium",
+                        "direction": "column",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "direction": "row",
+                            "alignItems": "center",
+                            "justifyContent": "space-between",
+                            "paddingBottom": "@spacingMedium",
+                            "items": [
+                              {
+                                "type": "Container",
+                                "direction": "row",
+                                "alignItems": "center",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "text": "📦",
+                                    "fontSize": "50dp",
+                                    "paddingRight": "@spacingMedium"
+                                  },
+                                  {
+                                    "type": "Container",
+                                    "direction": "column",
+                                    "items": [
+                                      {
+                                        "type": "Text",
+                                        "text": "Pedido #${payload.orderDetail.orderId}",
+                                        "style": "textStyleBase2",
+                                        "fontSize": "@textSizeSecondary",
+                                        "color": "@colorTextPrimary"
+                                      },
+                                      {
+                                        "type": "Text",
+                                        "text": "${payload.orderDetail.date}",
+                                        "style": "textStyleBase1",
+                                        "fontSize": "@textSizeDetails",
+                                        "color": "@colorSecondary",
+                                        "paddingTop": "@spacingThin"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Container",
+                                "style": "statusBadge",
+                                "backgroundColor": "${payload.orderDetail.statusColor}",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "text": "${payload.orderDetail.status}",
+                                    "style": "textStyleBase2",
+                                    "fontSize": "@textSizeDetails",
+                                    "color": "black"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Container",
+                            "direction": "row",
+                            "justifyContent": "space-between",
+                            "items": [
+                              {
+                                "type": "Container",
+                                "direction": "column",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "text": "Total del Pedido",
+                                    "style": "textStyleBase1",
+                                    "fontSize": "@textSizeDetails",
+                                    "color": "@colorSecondary"
+                                  },
+                                  {
+                                    "type": "Text",
+                                    "text": "${payload.orderDetail.totalAmount}",
+                                    "style": "textStyleBase2",
+                                    "fontSize": "@textSizeSecondary",
+                                    "color": "#FF9500",
+                                    "paddingTop": "@spacingThin"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Container",
+                                "direction": "column",
+                                "alignItems": "flex-end",
+                                "items": [
+                                  {
+                                    "type": "Text",
+                                    "text": "Productos",
+                                    "style": "textStyleBase1",
+                                    "fontSize": "@textSizeDetails",
+                                    "color": "@colorSecondary"
+                                  },
+                                  {
+                                    "type": "Text",
+                                    "text": "${payload.orderDetail.itemCount} artículos",
+                                    "style": "textStyleBase2",
+                                    "fontSize": "@textSizeDetails",
+                                    "color": "@colorTextPrimary",
+                                    "paddingTop": "@spacingThin"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Container",
+                        "backgroundColor": "@colorCardBackground",
+                        "borderRadius": "12dp",
+                        "padding": "@spacingMedium",
+                        "marginBottom": "@spacingMedium",
+                        "direction": "column",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "direction": "row",
+                            "alignItems": "center",
+                            "paddingBottom": "@spacingMedium",
+                            "items": [
+                              {
+                                "type": "Text",
+                                "text": "📍",
+                                "fontSize": "30dp",
+                                "paddingRight": "@spacingSmall"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "Dirección de Envío",
+                                "style": "textStyleBase2",
+                                "fontSize": "@textSizeSecondary",
+                                "color": "@colorTextPrimary"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Text",
+                            "text": "${payload.orderDetail.shippingAddress.street}",
+                            "style": "textStyleBase1",
+                            "fontSize": "@textSizeDetails",
+                            "color": "@colorTextPrimary",
+                            "paddingBottom": "@spacingThin"
+                          },
+                          {
+                            "type": "Text",
+                            "text": "${payload.orderDetail.shippingAddress.neighborhood}, ${payload.orderDetail.shippingAddress.city}",
+                            "style": "textStyleBase1",
+                            "fontSize": "@textSizeDetails",
+                            "color": "@colorTextPrimary",
+                            "paddingBottom": "@spacingThin"
+                          },
+                          {
+                            "type": "Text",
+                            "text": "${payload.orderDetail.shippingAddress.state} • CP: ${payload.orderDetail.shippingAddress.postalCode}",
+                            "style": "textStyleBase1",
+                            "fontSize": "@textSizeDetails",
+                            "color": "@colorSecondary"
+                          },
+                          {
+                            "when": "${payload.orderDetail.shippingAddress.references}",
+                            "type": "Text",
+                            "text": "Referencias: ${payload.orderDetail.shippingAddress.references}",
+                            "style": "textStyleBase1",
+                            "fontSize": "@textSizeDetails",
+                            "color": "@colorSecondary",
+                            "paddingTop": "@spacingSmall"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Container",
+                        "backgroundColor": "@colorCardBackground",
+                        "borderRadius": "12dp",
+                        "padding": "@spacingMedium",
+                        "marginBottom": "@spacingMedium",
+                        "direction": "column",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "direction": "row",
+                            "alignItems": "center",
+                            "paddingBottom": "@spacingMedium",
+                            "items": [
+                              {
+                                "type": "Text",
+                                "text": "🛍️",
+                                "fontSize": "30dp",
+                                "paddingRight": "@spacingSmall"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "Productos del Pedido",
+                                "style": "textStyleBase2",
+                                "fontSize": "@textSizeSecondary",
+                                "color": "@colorTextPrimary"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Container",
+                            "direction": "column",
+                            "data": "${payload.orderDetail.items}",
+                            "items": [
+                              {
+                                "type": "Container",
+                                "direction": "row",
+                                "alignItems": "center",
+                                "paddingBottom": "@spacingMedium",
+                                "borderBottom": "1dp solid #E0E0E0",
+                                "marginBottom": "@spacingMedium",
+                                "items": [
+                                  {
+                                    "type": "Image",
+                                    "source": "${data.image}",
+                                    "width": "80dp",
+                                    "height": "80dp",
+                                    "scale": "fit",
+                                    "borderRadius": "8dp"
+                                  },
+                                  {
+                                    "type": "Container",
+                                    "direction": "column",
+                                    "grow": 1,
+                                    "paddingLeft": "@spacingMedium",
+                                    "items": [
+                                      {
+                                        "type": "Text",
+                                        "text": "${data.name}",
+                                        "style": "textStyleBase2",
+                                        "fontSize": "@textSizeDetails",
+                                        "color": "@colorTextPrimary",
+                                        "maxLines": 2
+                                      },
+                                      {
+                                        "type": "Container",
+                                        "direction": "row",
+                                        "alignItems": "center",
+                                        "justifyContent": "space-between",
+                                        "paddingTop": "@spacingSmall",
+                                        "items": [
+                                          {
+                                            "type": "Text",
+                                            "text": "Cantidad: ${data.quantity}",
+                                            "style": "textStyleBase1",
+                                            "fontSize": "18dp",
+                                            "color": "@colorSecondary"
+                                          },
+                                          {
+                                            "type": "Text",
+                                            "text": "${data.price}",
+                                            "style": "textStyleBase2",
+                                            "fontSize": "@textSizeDetails",
+                                            "color": "#FF9500"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "Text",
+                                        "text": "Subtotal: $${data.subtotal}",
+                                        "style": "textStyleBase2",
+                                        "fontSize": "18dp",
+                                        "color": "@colorTextPrimary",
+                                        "paddingTop": "@spacingThin"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Container",
+                        "backgroundColor": "rgba(0, 87, 217, 0.1)",
+                        "borderRadius": "12dp",
+                        "padding": "@spacingMedium",
+                        "marginTop": "@spacingMedium",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "items": [
+                          {
+                            "type": "Text",
+                            "text": "💡",
+                            "fontSize": "25dp",
+                            "paddingRight": "@spacingSmall"
+                          },
+                          {
+                            "type": "Container",
+                            "direction": "column",
+                            "grow": 1,
+                            "items": [
+                              {
+                                "type": "Text",
+                                "text": "Sugerencias de uso:",
+                                "style": "textStyleBase2",
+                                "fontSize": "@textSizeDetails",
+                                "color": "@colorAccent"
+                              },
+                              {
+                                "type": "Text",
+                                "text": "• Usa los botones de navegación para regresar • Di \"rastrear mi pedido\" para seguimiento • Pregunta \"¿cuándo llega?\" para información de entrega",
+                                "style": "textStyleBase1",
+                                "fontSize": "16dp",
+                                "color": "@colorTextPrimary",
+                                "paddingTop": "@spacingThin"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "datasources": {}
+}
